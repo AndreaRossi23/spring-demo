@@ -114,6 +114,8 @@ Nel progetto il gruppo è `spring-course-product-events`. La concurrency è impo
 
 Nel file `docker-compose.yml` è stato aggiunto il servizio `kafka` che utilizza l'immagine ufficiale Apache `apache/kafka:4.4.0` in modalità KRaft (senza ZooKeeper).
 
+Per questo laboratorio non montiamo un volume Docker sulla directory dei log KRaft: l'immagine avvia Kafka con l'utente non privilegiato `appuser` (UID 1000) e un volume appena creato può risultare non scrivibile da tale utente. Lasciamo quindi usare all'immagine la propria directory predefinita. È una scelta semplice per lo sviluppo didattico locale; se si vuole conservare lo stato del broker anche dopo la ricreazione del container, occorre configurare un volume persistente con proprietario e permessi coerenti con UID/GID 1000.
+
 Avvio del solo broker:
 
 ```powershell
