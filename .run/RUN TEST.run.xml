@@ -3,6 +3,10 @@
     <option name="envFilePaths">
       <option value="$PROJECT_DIR$/config-env/test.env" />
     </option>
+    <envs>
+      <env name="APP_KAFKA_ENABLED" value="true" />
+      <env name="KAFKA_BOOTSTRAP_SERVERS" value="localhost:9092" />
+    </envs>
     <module name="spring-course" />
     <selectedOptions>
       <option name="environmentVariables" />
