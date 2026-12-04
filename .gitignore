@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Apache Camel local audit output
+data/camel/

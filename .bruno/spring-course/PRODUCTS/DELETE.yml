@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{base_url}}/api/products/1"
+  url: "{{base_url}}/api/products/59"
   auth:
     type: bearer
     token: "{{access_token}}"
