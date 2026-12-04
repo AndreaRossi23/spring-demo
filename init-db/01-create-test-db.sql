@@ -1,0 +1,1 @@
+CREATE DATABASE local_db_migration;
