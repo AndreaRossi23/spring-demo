@@ -27,6 +27,10 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
+                // Health e info sono consultabili senza token per i controlli locali/orchestratori.
+                .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info", "/actuator/prometheus").permitAll()
+                // Gli endpoint diagnostici restanti richiedono un utente ADMIN.
+                .requestMatchers("/actuator/**").hasRole("ADMIN")
                 .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
                 .requestMatchers("/api/catalog/products/public/**").permitAll()
                 .requestMatchers("/api/catalog/products/admin/**").hasRole("ADMIN")

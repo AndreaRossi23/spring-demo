@@ -13,6 +13,9 @@ http:
         "username": "andrea",
         "password": "password123"
       }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
 
 settings:
   encodeUrl: true

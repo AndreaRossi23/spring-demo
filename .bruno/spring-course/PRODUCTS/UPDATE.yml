@@ -5,14 +5,14 @@ info:
 
 http:
   method: PUT
-  url: "{{base_url}}/api/products/59"
+  url: "{{base_url}}/api/products/61"
   body:
     type: json
     data: |-
       {
         "name": "LG OLED",
         "description": "Televisione",
-        "price": 1799.99,
+        "price": 1899.99,
         "category": "TV",
         "brand": "LG"
       }

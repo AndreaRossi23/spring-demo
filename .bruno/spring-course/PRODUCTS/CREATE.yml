@@ -10,11 +10,11 @@ http:
     type: json
     data: |-
       {
-        "name": "Playstation 5",
-        "description": "Playstation 5",
-        "price": 799.99,
-        "category": "CONSOLE",
-        "brand": "SONY"
+        "name": "LG OLED",
+        "description": "Televisione",
+        "price": 2799.99,
+        "category": "TV",
+        "brand": "LG"
       }
   auth:
     type: bearer

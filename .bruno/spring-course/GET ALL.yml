@@ -6,6 +6,9 @@ info:
 http:
   method: GET
   url: "{{base_url}}/api/catalog/products/public/all"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
 
 settings:
   encodeUrl: true
