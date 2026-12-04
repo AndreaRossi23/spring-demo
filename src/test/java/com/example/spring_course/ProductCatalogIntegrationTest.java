@@ -8,29 +8,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.resttestclient.TestRestTemplate;
-import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.ActiveProfiles;
-
-import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.math.BigDecimal;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest(
-    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
-)
-@AutoConfigureTestRestTemplate
-@Testcontainers
-@ActiveProfiles("mongo")
 class ProductCatalogIntegrationTest extends AbstractIntegrationTest {
-
-    @Autowired
-    private TestRestTemplate restTemplate;
 
     @Autowired
     private ProductMongoRepository repository;
@@ -62,7 +47,7 @@ class ProductCatalogIntegrationTest extends AbstractIntegrationTest {
         // ACT
         ResponseEntity<String> response =
             restTemplate.postForEntity(
-                "/api/catalog/products",
+                "/api/catalog/products/admin/create",
                 request,
                 String.class
             );
