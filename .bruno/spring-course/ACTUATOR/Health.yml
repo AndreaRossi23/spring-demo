@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8080/actuator/metrics
+  url: http://localhost:8080/actuator/health
   auth:
     type: bearer
     token: "{{access_token}}"
