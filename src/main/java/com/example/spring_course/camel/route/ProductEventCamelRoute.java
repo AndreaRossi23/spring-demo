@@ -46,9 +46,7 @@ public class ProductEventCamelRoute extends RouteBuilder {
                     exchange.getMessage().setHeader("camelEventType", event.eventType().name());
                     exchange.getMessage().setHeader("productId", event.productId());
                     exchange.getMessage().setHeader("eventId", event.eventId());
-                    exchange.getMessage().setHeader(
-                            Exchange.FILE_NAME,
-                            event.productId() + "-" + event.eventId() + ".json");
+                    exchange.getMessage().setHeader(Exchange.FILE_NAME, event.productId() + "-" + event.eventId() + ".json");
                 })
                 .choice()
                     .when(header("camelEventType").isEqualTo("CREATED"))

@@ -10,11 +10,11 @@ http:
     type: json
     data: |-
       {
-        "name": "LG OLED",
-        "description": "Televisione",
+        "name": "IPHONE",
+        "description": "Telefono",
         "price": 2799.99,
-        "category": "TV",
-        "brand": "LG"
+        "category": "Telefono",
+        "brand": "APPLE"
       }
   auth:
     type: bearer

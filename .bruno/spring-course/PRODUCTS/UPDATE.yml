@@ -12,7 +12,7 @@ http:
       {
         "name": "LG OLED",
         "description": "Televisione",
-        "price": 1899.99,
+        "price": 1999.99,
         "category": "TV",
         "brand": "LG"
       }
