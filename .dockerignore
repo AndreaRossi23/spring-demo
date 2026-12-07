@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+.run
+.vscode
+.mvn/wrapper/maven-wrapper.jar
+target
+*.iml
+*.log
+data/camel
+
+# Il frontend Angular è avviato separatamente in sviluppo.
+frontend/
