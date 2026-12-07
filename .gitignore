@@ -30,7 +30,15 @@ build/
 !**/src/test/**/build/
 
 ### VS Code ###
-.vscode/
+# Manteniamo nel repository le impostazioni didattiche condivise.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
 
 # Apache Camel local audit output
 data/camel/
+
+### Angular frontend ###
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/

@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Docker: avvia PostgreSQL",
+      "type": "shell",
+      "command": "docker",
+      "args": ["compose", "up", "-d", "postgres-db"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: avvia Spring Boot (profilo test)",
+      "type": "shell",
+      "command": "./mvnw",
+      "windows": { "command": ".\\mvnw.cmd" },
+      "args": ["spring-boot:run"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "SPRING_PROFILES_ACTIVE": "test",
+          "SPRING_DATASOURCE_URL": "jdbc:postgresql://localhost:5433/local_db_migration",
+          "SPRING_DATASOURCE_USERNAME": "postgres",
+          "SPRING_DATASOURCE_PASSWORD": "password",
+          "JWT_SECRET": "a8N2vR5xK9mP4sT7wY3zB6dF0hJ1qL8cE5gU9iO2pA4=",
+          "APP_KAFKA_ENABLED": "false",
+          "KAFKA_BOOTSTRAP_SERVERS": "localhost:9092",
+          "APP_CAMEL_ENABLED": "false",
+          "APP_CORS_ALLOWED_ORIGINS": "http://localhost:4200"
+        }
+      },
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "Frontend: avvia Angular",
+      "type": "shell",
+      "command": "npm",
+      "args": ["start"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Frontend: build produzione",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": [],
+      "group": "build"
+    }
+  ]
+}
